@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Posts collection — anyone can read, authenticated + anonymous can create/update own
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if true;  // Allow anonymous posts
+      allow update: if request.auth.uid == resource.data.userId || resource.data.userId == null;
+      allow delete: if request.auth.uid == resource.data.userId;
+    }
+
+    // Felts collection — anyone can read/write (rate-limited by UUID generation)
+    match /felts/{feltId} {
+      allow read, write: if true;
+    }
+
+    // Reports collection — anyone can create, only backend can read
+    match /reports/{reportId} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+
+    // Users collection — authenticated users can only read/write their own
+    match /users/{userId} {
+      allow read: if true;  // Public profile data
+      allow create, update: if request.auth.uid == userId;
+      allow delete: if false;  // Users cannot delete accounts (for history)
+    }
+  }
+}

@@ -1,0 +1,95 @@
+:root {
+  --bg:         #0a0a0f;
+  --surface:    #12121a;
+  --surface2:   #1a1a26;
+  --border:     rgba(255,255,255,0.07);
+  --border-h:   rgba(255,255,255,0.14);
+  --text:       #f0eef8;
+  --muted:      rgba(240,238,248,0.45);
+  --hint:       rgba(240,238,248,0.25);
+  --accent:     #c9a9ff;
+  --felt:       #ff6b95;
+  --green:      #7dffb3;
+
+  /* Recipient tag colors */
+  --tag-ex:       #ff9eb5;
+  --tag-parent:   #c9a9ff;
+  --tag-self:     #a9d4ff;
+  --tag-lost:     #7dffb3;
+  --tag-stranger: #ffd580;
+  --tag-you:      #ffb86c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-dm), sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* Message font utility */
+.font-message {
+  font-family: var(--font-playfair), serif;
+  font-style: italic;
+  line-height: 1.75;
+}
+
+.font-ui {
+  font-family: var(--font-dm), sans-serif;
+}
+
+/* ── Responsive shell ── */
+
+/* Mobile defaults */
+.sidebar-col  { display: none; }
+.right-col    { display: none; }
+.main-col     { display: block; width: 100%; }
+
+.app-shell-grid {
+  min-height: 100vh;
+}
+
+/* Desktop (≥ 768px) */
+@media (min-width: 768px) {
+  .app-shell-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr 300px;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .sidebar-col { display: block; }
+  .right-col   { display: block; }
+
+  /* Hide mobile-only elements inside pages on desktop */
+  .mobile-only { display: none !important; }
+}
+
+/* Hide desktop-only elements on mobile */
+@media (max-width: 767px) {
+  .desktop-only { display: none !important; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-h); border-radius: 4px; }
+
